@@ -60,9 +60,9 @@ def load_submitted_questions(file_path: str | Path = DEFAULT_QUESTIONS_PATH) -> 
             return [SubmittedQuestion.from_dict(item) for item in data]
         return []
     except Exception:
-        seeds = _get_seed_questions()
-        save_submitted_questions(seeds, path)
-        return seeds
+        # Keep the original file intact so malformed or temporarily unreadable
+        # submissions can be recovered instead of being overwritten by [].
+        return []
 
 
 def save_submitted_questions(questions: list[SubmittedQuestion], file_path: str | Path = DEFAULT_QUESTIONS_PATH) -> None:
